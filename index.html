@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigation Board</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="https://thumbs.dreamstime.com/b/investigation-magnifying-glass-focused-53708237.jpg">
+</head>
+<body>
+    <div class="header">
+        <h1>Investigation Board</h1>
+        <div class="controls">
+            <button id="addStickerBtn" class="btn">+ Add Sticker</button>
+            <button id="clearConnectionsBtn" class="btn btn-danger">Clear All Connections</button>
+            <span id="statusIndicator" class="status">●</span>
+            <span id="statusText">Ready</span>
+        </div>
+    </div>
+
+    <div id="board" class="board">
+        <svg id="connectionsSvg" class="connections-svg"></svg>
+        <div id="stickersContainer" class="stickers-container"></div>
+    </div>
+
+    <div id="instructions" class="instructions">
+        <p><strong>How to use:</strong></p>
+        <ul>
+            <li>Click "Add Sticker" to create a new note</li>
+            <li>Drag stickers to move them around</li>
+            <li>Click the "Connect" button on a sticker, then click another sticker to draw a line</li>
+            <li>Everything auto-saves to the cloud</li>
+        </ul>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

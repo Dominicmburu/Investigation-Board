@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #2c3e50;
+    overflow: hidden;
+}
+
+.header {
+    background: #34495e;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    flex-wrap: wrap;
+    gap: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2000;
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: #2980b9;
+}
+
+.btn-danger {
+    background: #e74c3c;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.status {
+    font-size: 20px;
+    color: #95a5a6;
+}
+
+.status.saving {
+    color: #f39c12;
+}
+
+.status.saved {
+    color: #2ecc71;
+}
+
+.status.error {
+    color: #e74c3c;
+}
+
+#statusText {
+    font-size: 14px;
+    color: #ecf0f1;
+}
+
+.board {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ecf0f1;
+    overflow: auto;
+}
+
+.connections-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 3000px; /* Ensures SVG is tall enough */
+    pointer-events: none;
+    z-index: 1;
+}
+
+.stickers-container {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    z-index: 2;
+    padding-bottom: 100px; /* Extra space at bottom */
+}
+
+.sticker {
+    position: absolute;
+    width: 200px;
+    min-height: 150px;
+    padding: 15px;
+    background: #ffeaa7;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: move;
+    transition: box-shadow 0.3s;
+    user-select: none;
+}
+
+.sticker:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.sticker.dragging {
+    opacity: 0.7;
+    z-index: 1000;
+}
+
+.sticker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.sticker-actions {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.sticker-btn {
+    background: rgba(0,0,0,0.1);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.sticker-btn:hover {
+    background: rgba(0,0,0,0.2);
+}
+
+.sticker-btn.connect {
+    background: #3498db;
+    color: white;
+}
+
+.sticker-btn.connect:hover {
+    background: #2980b9;
+}
+
+.sticker-btn.connect.active {
+    background: #e74c3c;
+}
+
+.sticker-btn.delete {
+    background: #e74c3c;
+    color: white;
+}
+
+.sticker-btn.delete:hover {
+    background: #c0392b;
+}
+
+.sticker textarea {
+    width: 100%;
+    min-height: 100px;
+    border: none;
+    background: transparent;
+    resize: vertical;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    outline: none;
+    color: #2c3e50;
+}
+
+.connection-line {
+    stroke: #e74c3c;
+    stroke-width: 3;
+    fill: none;
+    pointer-events: stroke;
+    cursor: pointer;
+    transition: stroke-width 0.2s;
+}
+
+.connection-line:hover {
+    stroke-width: 5;
+}
+
+.instructions {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    max-width: 300px;
+    z-index: 1000;
+}
+
+.instructions h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.instructions ul {
+    padding-left: 20px;
+}
+
+.instructions li {
+    margin: 8px 0;
+    color: #34495e;
+    font-size: 13px;
+}
+
+.instructions p {
+    color: #2c3e50;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+    .header {
+        padding: 10px 15px;
+    }
+    
+    .header h1 {
+        font-size: 18px;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    
+    .controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    
+    .btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    #statusText {
+        font-size: 12px;
+    }
+    
+    .board {
+        top: 100px;
+    }
+    
+    .sticker {
+        width: 180px;
+        min-height: 130px;
+        padding: 12px;
+    }
+    
+    .sticker textarea {
+        min-height: 80px;
+        font-size: 13px;
+    }
+    
+    .instructions {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+        padding: 15px;
+    }
+    
+    .instructions li {
+        font-size: 12px;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .header {
+        padding: 8px 10px;
+    }
+    
+    .header h1 {
+        font-size: 16px;
+    }
+    
+    .controls {
+        gap: 5px;
+    }
+    
+    .btn {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+    
+    .btn:nth-child(2) {
+        display: none;
+    }
+    
+    #statusText {
+        display: none;
+    }
+    
+    .board {
+        top: 80px;
+    }
+    
+    .sticker {
+        width: 160px;
+        min-height: 120px;
+        padding: 10px;
+    }
+    
+    .sticker-btn {
+        padding: 4px 8px;
+        font-size: 10px;
+    }
+    
+    .sticker textarea {
+        min-height: 70px;
+        font-size: 12px;
+    }
+    
+    .connection-line {
+        stroke-width: 2;
+    }
+    
+    .connection-line:hover {
+        stroke-width: 4;
+    }
+    
+    .instructions {
+        display: none;
+    }
+}
+
+/* Touch device improvements */
+@media (hover: none) and (pointer: coarse) {
+    .sticker {
+        cursor: grab;
+    }
+    
+    .sticker.dragging {
+        cursor: grabbing;
+    }
+    
+    .sticker-btn {
+        padding: 8px 12px;
+    }
+}
